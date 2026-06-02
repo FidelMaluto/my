@@ -1,0 +1,145 @@
+<!-- 
+   EXEMPLO DE USO DOS BOTÕES COM SISTEMA DE PERSISTÊNCIA
+   
+   Para usar o sistema de persistência de estados, você precisa adicionar os atributos
+   data-video-like e data-user-follow nos seus botões.
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo - Sistema de Persistência</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- EXEMPLO 1: Botão de Like em Vídeo -->
+<div class="video-actions">
+    <!-- O atributo data-video-like deve conter o ID do vídeo -->
+    <button class="like-btn" data-video-like="123">
+        <i class="fas fa-heart"></i>
+        <span class="like-count">45</span>
+    </button>
+</div>
+
+<!-- EXEMPLO 2: Botão de Follow de Usuário -->
+<div class="user-profile">
+    <!-- O atributo data-user-follow deve conter o ID do usuário -->
+    <button class="follow-btn" data-user-follow="456">
+        Seguir
+    </button>
+    
+    <!-- Elemento para mostrar contagem de seguidores (opcional) -->
+    <span data-followers-count="456">1.2K seguidores</span>
+</div>
+
+<!-- EXEMPLO 3: CSS para os Estados -->
+<style>
+.like-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.like-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.like-btn.liked {
+    color: #ff3040;
+}
+
+.follow-btn {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.follow-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.follow-btn.following {
+    background: #fff;
+    color: #000;
+}
+
+/* Animação de loading */
+.like-btn:disabled,
+.follow-btn:disabled {
+    opacity: 0.7;
+    pointer-events: none;
+}
+</style>
+
+<!-- EXEMPLO 4: Como Integrar no Código Existente -->
+
+
+   Se você já tem botões funcionando, apenas adicione os atributos data:
+   
+   ANTES:
+   <button onclick="likeVideo(123)">❤️ 45</button>
+   
+   DEPOIS:
+   <button data-video-like="123">❤️ <span class="like-count">45</span></button>
+   
+   ANTES:
+   <button onclick="followUser(456)">Seguir</button>
+   
+   DEPOIS:
+   <button data-user-follow="456">Seguir</button>
+
+
+<!-- EXEMPLO 5: Estrutura HTML Completa para Feed -->
+<div class="video-feed">
+    <div class="video-item" data-video-id="123">
+        <div class="video-content">
+            <!-- Seu conteúdo do vídeo aqui -->
+        </div>
+        
+        <div class="video-info">
+            <div class="user-info">
+                <img src="avatar.jpg" alt="Avatar" class="user-avatar">
+                <span class="username">@usuario</span>
+                
+                <!-- Botão de Follow -->
+                <button class="follow-btn" data-user-follow="456">
+                    Seguir
+                </button>
+            </div>
+            
+            <div class="video-actions">
+                <!-- Botão de Like -->
+                <button class="like-btn" data-video-like="123">
+                    <i class="fas fa-heart"></i>
+                    <span class="like-count">0</span>
+                </button>
+                
+                <button class="comment-btn">
+                    <i class="fas fa-comment"></i>
+                    <span>12</span>
+                </button>
+                
+                <button class="share-btn">
+                    <i class="fas fa-share"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

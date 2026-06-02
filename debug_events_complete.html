@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Debug Completo Event Listeners</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        .debug-section {
+            margin: 15px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔍 Debug Completo - Event Listeners</h1>
+
+    <div class="debug-section">
+        <button onclick="testInitialization()">1. 🚀 Testar Inicialização</button>
+        <button onclick="testEventListeners()">2. 👂 Testar Event Listeners</button>
+        <button onclick="testVideoElements()">3. 🎬 Testar Elementos de Vídeo</button>
+        <button onclick="clearResults()">🗑️ Limpar</button>
+    </div>
+
+    <div id="results"></div>
+
+    <script>
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `debug-section ${type}`;
+            div.innerHTML = `<pre>${message}</pre>`;
+            document.getElementById('results').appendChild(div);
+        }
+
+        function testInitialization() {
+            document.getElementById('results').innerHTML = '';
+            log('=== TESTE DE INICIALIZAÇÃO ===', 'info');
+
+            // 1. Verificar se TikTokPlayer existe
+            log(`1. window.tiktokPlayer exists: ${!!window.tiktokPlayer}`, window.tiktokPlayer ? 'success' : 'error');
+
+            if (window.tiktokPlayer) {
+                log(`   - initialized: ${window.tiktokPlayer.initialized}`, 'info');
+                log(`   - controlsSetup: ${window.tiktokPlayer.controlsSetup}`, 'info');
+                log(`   - videos count: ${window.tiktokPlayer.videos ? window.tiktokPlayer.videos.length : 0}`, 'info');
+                log(`   - currentVideoIndex: ${window.tiktokPlayer.currentVideoIndex}`, 'info');
+            }
+
+            // 2. Verificar FeedManager
+            log(`2. window.feedManager exists: ${!!window.feedManager}`, window.feedManager ? 'success' : 'error');
+
+            if (window.feedManager) {
+                log(`   - loading: ${window.feedManager.loading}`, 'info');
+                log(`   - hasMore: ${window.feedManager.hasMore}`, 'info');
+                log(`   - offset: ${window.feedManager.offset}`, 'info');
+            }
+
+            // 3. Verificar CommentsSystem
+            log(`3. window.commentsSystem exists: ${!!window.commentsSystem}`, window.commentsSystem ? 'success' : 'error');
+        }
+
+        function testEventListeners() {
+            log('=== TESTE DE EVENT LISTENERS ===', 'info');
+
+            // Testar se document tem event listeners
+            log('1. Testando document event listeners...', 'info');
+
+            // Criar evento simulado
+            const testEvent = new MouseEvent('click', {
+                bubbles: true,
+                cancelable: true,
+                view: window
+            });
+
+            // Adicionar listener temporário para testar
+            let clickDetected = false;
+            const tempListener = () => {
+                clickDetected = true;
+                log('   ✅ Document click listener funcionando!', 'success');
+            };
+
+            document.addEventListener('click', tempListener);
+
+            // Disparar evento
+            document.body.dispatchEvent(testEvent);
+
+            setTimeout(() => {
+                document.removeEventListener('click', tempListener);
+                if (!clickDetected) {
+                    log('   ❌ Document click listener NÃO funcionando!', 'error');
+                }
+            }, 100);
+        }
+
+        function testVideoElements() {
+            log('=== TESTE DE ELEMENTOS DE VÍDEO ===', 'info');
+
+            // Contar elementos
+            const videoItems = document.querySelectorAll('.video-item');
+            const videos = document.querySelectorAll('video');
+            const audioToggles = document.querySelectorAll('.audio-toggle');
+            const likeBtns = document.querySelectorAll('.like-btn');
+            const commentBtns = document.querySelectorAll('.comment-btn');
+
+            log(`1. Video items encontrados: ${videoItems.length}`, videoItems.length > 0 ? 'success' : 'error');
+            log(`2. Elementos <video>: ${videos.length}`, videos.length > 0 ? 'success' : 'error');
+            log(`3. Botões audio-toggle: ${audioToggles.length}`, audioToggles.length > 0 ? 'success' : 'error');
+            log(`4. Botões like-btn: ${likeBtns.length}`, likeBtns.length > 0 ? 'success' : 'error');
+            log(`5. Botões comment-btn: ${commentBtns.length}`, commentBtns.length > 0 ? 'success' : 'error');
+
+            // Testar primeiro vídeo se existir
+            if (videos.length > 0) {
+                const firstVideo = videos[0];
+                const parentItem = firstVideo.closest('.video-item');
+
+                log('=== PRIMEIRO VÍDEO ===', 'info');
+                log(`   - Video ID: ${firstVideo.id}`, 'info');
+                log(`   - Video dataset.videoId: ${parentItem?.dataset?.videoId}`, 'info');
+                log(`   - Tem event listeners: ${getEventListeners ? 'Verificando...' : 'Função não disponível'}`, 'info');
+
+                // Tentar clicar no primeiro vídeo
+                log('6. Testando click no primeiro vídeo...', 'info');
+
+                let videoClicked = false;
+                const videoClickListener = () => {
+                    videoClicked = true;
+                    log('   ✅ Video click detectado!', 'success');
+                };
+
+                firstVideo.addEventListener('click', videoClickListener);
+
+                // Simular click
+                const videoClickEvent = new MouseEvent('click', {
+                    bubbles: true,
+                    cancelable: true,
+                    view: window
+                });
+
+                firstVideo.dispatchEvent(videoClickEvent);
+
+                setTimeout(() => {
+                    firstVideo.removeEventListener('click', videoClickListener);
+                    if (!videoClicked) {
+                        log('   ❌ Video click NÃO detectado!', 'error');
+                    }
+                }, 100);
+            }
+
+            // Testar botão de áudio se existir
+            if (audioToggles.length > 0) {
+                log('7. Testando botão de áudio...', 'info');
+
+                const firstAudioBtn = audioToggles[0];
+                log(`   - Button dataset.videoId: ${firstAudioBtn.dataset.videoId}`, 'info');
+
+                let audioClicked = false;
+                const audioClickListener = () => {
+                    audioClicked = true;
+                    log('   ✅ Audio button click detectado!', 'success');
+                };
+
+                firstAudioBtn.addEventListener('click', audioClickListener);
+
+                const audioClickEvent = new MouseEvent('click', {
+                    bubbles: true,
+                    cancelable: true,
+                    view: window
+                });
+
+                firstAudioBtn.dispatchEvent(audioClickEvent);
+
+                setTimeout(() => {
+                    firstAudioBtn.removeEventListener('click', audioClickListener);
+                    if (!audioClicked) {
+                        log('   ❌ Audio button click NÃO detectado!', 'error');
+                    }
+                }, 100);
+            }
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+
+        // Auto-executar após 3 segundos
+        setTimeout(() => {
+            testInitialization();
+        }, 3000);
+    </script>
+</body>
+
+</html>

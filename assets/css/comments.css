@@ -1,0 +1,1080 @@
+/* Sistema de Comentários - MyTube */
+
+/* === SIDEBAR DESKTOP === */
+.comments-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background: rgba(17, 17, 17, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.comments-sidebar.open {
+    right: 0;
+}
+
+.comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.comments-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.close-comments {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.close-comments:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.comments-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.comments-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    padding-bottom: 0;
+}
+
+.comments-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.comments-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.comments-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+/* === COMENTÁRIO INDIVIDUAL === */
+.comment-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.3s ease;
+}
+
+.comment-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.comment-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.comment-username {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+.comment-username:hover {
+    color: #3b82f6;
+}
+
+.verified-badge {
+    color: #3b82f6;
+    font-size: 0.7rem;
+}
+
+.comment-time {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.75rem;
+    margin-left: auto;
+}
+
+.comment-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+}
+
+.comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.comment-like-btn,
+.comment-reply-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.75rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.comment-like-btn:hover,
+.comment-reply-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.comment-like-btn.liked {
+    color: #ff3040;
+}
+
+.comment-like-btn.liked:hover {
+    color: #ff5060;
+}
+
+/* === RESPOSTAS === */
+.comment-replies {
+    margin-left: 48px;
+    margin-top: 12px;
+    padding-left: 16px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reply-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.reply-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* === FORMULÁRIO DE COMENTÁRIO === */
+.comment-form {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.comment-input-container {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.comment-input-wrapper {
+    flex: 1;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 16px;
+}
+
+.comment-input-wrapper:focus-within {
+    border-color: #3b82f6;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+#commentInput,
+#commentInputMobile {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 0.9rem;
+    resize: none;
+    outline: none;
+    flex: 1;
+    max-height: 80px;
+    min-height: 20px;
+    line-height: 1.4;
+    font-family: inherit;
+}
+
+#commentInput::placeholder,
+#commentInputMobile::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.submit-comment {
+    background: #3b82f6;
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.submit-comment:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+
+.submit-comment:disabled {
+    background: rgba(255, 255, 255, 0.3);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* === LOGIN PROMPT === */
+.login-prompt {
+    text-align: center;
+    padding: 30px 20px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.login-prompt p {
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+.login-link {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 1px solid #3b82f6;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.login-link:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+
+/* === MODAL MOBILE === */
+.comments-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.comments-modal.open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 55vh; /* Escurece apenas os primeiros 45% da tela */
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 55vh;
+    background: #111111;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.comments-modal.open .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    position: relative;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    background: #111111;
+    flex-shrink: 0;
+}
+
+.modal-handle {
+    width: 36px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+}
+
+.modal-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.close-modal {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 20px 16px;
+    -webkit-overflow-scrolling: touch;
+    background: #111111;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 3px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.modal-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    background: #111111;
+    flex-shrink: 0;
+}
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 768px) {
+    .comments-sidebar {
+        display: none;
+    }
+    
+    .comment-avatar {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .comment-text {
+        font-size: 0.9rem;
+    }
+    
+    .comment-actions {
+        gap: 12px;
+    }
+    
+    /* Ajustes específicos para o modal */
+    .modal-content {
+        height: 55vh;
+        min-height: 320px; /* Altura mínima para evitar modal muito pequeno */
+    }
+    
+    .modal-header {
+        padding: 12px 44px 12px 16px; /* Otimização para telas menores */
+    }
+    
+    .modal-header h3 {
+        font-size: 1rem;
+    }
+    
+    .close-modal {
+        right: 8px;
+        top: 8px;
+        width: 28px;
+        height: 28px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Dispositivos muito pequenos */
+@media (max-width: 480px) {
+    .modal-header {
+        padding: 14px 18px;
+    }
+    
+    .modal-header h3 {
+        font-size: 1rem;
+    }
+    
+    .modal-body {
+        padding: 6px 18px 14px;
+    }
+    
+    .modal-footer {
+        padding: 14px 18px;
+    }
+    
+    .close-modal {
+        right: 14px;
+        width: 32px;
+        height: 32px;
+        font-size: 1.2rem;
+    }
+    
+    .modal-handle {
+        width: 32px;
+        margin-bottom: 14px;
+    }
+}
+
+@media (min-width: 769px) {
+    .comments-modal {
+        display: none;
+    }
+}
+
+/* === ANIMAÇÕES === */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.comment-loading {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.comment-loading::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #3b82f6;
+    animation: spin 1s linear infinite;
+}
+
+.empty-comments {
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-comments i {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-comments p {
+    font-size: 0.9rem;
+}
+
+/* Formulário de resposta */
+.reply-form {
+    margin-top: 12px;
+    padding-left: 20px;
+}
+
+.reply-input-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reply-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.9rem;
+    resize: vertical;
+    min-height: 40px;
+    max-height: 120px;
+    font-family: inherit;
+    outline: none;
+}
+
+.reply-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.reply-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.reply-cancel-btn, .reply-submit-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reply-cancel-btn {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.reply-cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.reply-submit-btn {
+    background: #ff3040;
+    color: white;
+}
+
+.reply-submit-btn:hover {
+    background: #ff5060;
+}
+
+.reply-submit-btn:disabled {
+    background: rgba(255, 48, 64, 0.5);
+    cursor: not-allowed;
+}
+
+/* Respostas aninhadas */
+.comment-replies {
+    margin-top: 16px;
+    padding-left: 20px;
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.reply-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    animation: fadeIn 0.3s ease;
+}
+
+.reply-item:last-child {
+    margin-bottom: 0;
+}
+
+.reply-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.reply-item .comment-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.reply-item .comment-header {
+    margin-bottom: 4px;
+}
+
+.reply-item .comment-username {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.reply-item .comment-time {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.reply-item .comment-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.reply-item .comment-actions {
+    gap: 12px;
+}
+
+.reply-item .comment-like-btn {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+}
+
+.reply-item .comment-like-btn i {
+    font-size: 0.75rem;
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Toast animations */
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* Botão Ver Respostas */
+.replies-toggle-container {
+    margin-top: 8px;
+    padding-left: 20px;
+}
+
+.replies-toggle-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.replies-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.replies-toggle-btn i {
+    font-size: 0.7rem;
+    transition: transform 0.3s ease;
+}
+
+.replies-toggle-btn[data-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+/* Container de respostas com animação */
+.comment-replies {
+    margin-top: 16px;
+    padding-left: 20px;
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Botão "Ver mais respostas" */
+.load-more-replies {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.load-more-replies-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.load-more-replies-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+.load-more-replies-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Animação de entrada para respostas */
+.reply-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    animation: fadeInUp 0.3s ease;
+    opacity: 0;
+    transform: translateY(10px);
+    animation-fill-mode: forwards;
+}
+
+.reply-item:nth-child(1) { animation-delay: 0.1s; }
+.reply-item:nth-child(2) { animation-delay: 0.2s; }
+.reply-item:nth-child(3) { animation-delay: 0.3s; }
+.reply-item:nth-child(4) { animation-delay: 0.4s; }
+.reply-item:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reply-item:last-child {
+    margin-bottom: 0;
+}
+
+.reply-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.reply-item .comment-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.reply-item .comment-header {
+    margin-bottom: 4px;
+}
+
+.reply-item .comment-username {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.reply-item .comment-time {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.reply-item .comment-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.reply-item .comment-actions {
+    gap: 12px;
+}
+
+.reply-item .comment-like-btn {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+}
+
+.reply-item .comment-like-btn i {
+    font-size: 0.75rem;
+}
+
+/* Estados de carregamento */
+.replies-loading {
+    text-align: center;
+    padding: 16px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+}
+
+.replies-loading::after {
+    content: "...";
+    animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: ""; }
+    40% { content: "."; }
+    60% { content: ".."; }
+    80%, 100% { content: "..."; }
+}
+
+/* Responsivo para respostas */
+@media (max-width: 768px) {
+    .comment-replies {
+        padding-left: 16px;
+    }
+    
+    .reply-form {
+        padding-left: 16px;
+    }
+    
+    .replies-toggle-container {
+        padding-left: 16px;
+    }
+    
+    .reply-avatar {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .reply-item .comment-username {
+        font-size: 0.8rem;
+    }
+    
+    .reply-item .comment-text {
+        font-size: 0.8rem;
+    }
+    
+    .replies-toggle-btn {
+        font-size: 0.8rem;
+    }
+    
+    .load-more-replies-btn {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+}
+
+/* === SISTEMA DE EDIÇÃO DE COMENTÁRIOS === */
+
+/* Botão Editar */
+.comment-edit-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.comment-edit-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.comment-edit-btn i {
+    font-size: 0.7rem;
+}
+
+/* Botão de edição expirando */
+.comment-edit-btn.expiring {
+    color: #ff6b7a;
+    animation: pulse-warning 2s infinite;
+}
+
+.comment-edit-btn.expiring:hover {
+    color: #fff;
+    background: rgba(255, 107, 122, 0.2);
+}
+
+@keyframes pulse-warning {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Textarea para edição */
+.edit-comment-textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-family: inherit;
+    line-height: 1.4;
+    resize: vertical;
+    min-height: 60px;
+    max-height: 150px;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+}
+
+.edit-comment-textarea:focus {
+    outline: none;
+    border-color: #ff4757;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 2px rgba(255, 71, 87, 0.3);
+}
+
+.edit-comment-textarea::placeholder {
+    color: #888;
+}
+
+/* Container dos botões de edição */
+.edit-comment-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    justify-content: flex-end;
+}
+
+/* Botões Salvar e Cancelar */
+.edit-save-btn,
+.edit-cancel-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 80px;
+    justify-content: center;
+}
+
+.edit-save-btn {
+    background: #ff4757;
+    color: #fff;
+}
+
+.edit-save-btn:hover:not(:disabled) {
+    background: #ff3742;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+}
+
+.edit-save-btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.edit-cancel-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.edit-cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Indicador de comentário editado */
+.edited-indicator {
+    color: #888;
+    font-size: 0.7rem;
+    font-weight: normal;
+    font-style: italic;
+}
+
+/* Spinner para loading */
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsivo para edição */
+@media (max-width: 768px) {
+    .edit-comment-textarea {
+        font-size: 0.85rem;
+        padding: 10px;
+    }
+    
+    .edit-comment-actions {
+        flex-direction: column-reverse;
+        gap: 6px;
+    }
+    
+    .edit-save-btn,
+    .edit-cancel-btn {
+        width: 100%;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .comment-edit-btn {
+        font-size: 0.75rem;
+        padding: 3px 6px;
+    }
+}

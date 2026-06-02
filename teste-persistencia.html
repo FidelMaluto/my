@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Sistema de Persistência</title>
+    <link rel="stylesheet" href="assets/css/interactive-buttons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="user-logged-in" content="true">
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .test-section {
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 300px;
+        }
+        
+        .test-section h2 {
+            margin-bottom: 20px;
+            color: #3b82f6;
+        }
+        
+        .button-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #1a1a1a;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Teste do Sistema de Persistência</h1>
+    
+    <div class="test-section">
+        <h2>❤️ Teste de Likes</h2>
+        <div class="button-row">
+            <button data-video-like="123">
+                <i class="fas fa-heart"></i>
+                <span class="like-count">42</span>
+            </button>
+            
+            <button data-video-like="456">
+                <i class="fas fa-heart"></i>
+                <span class="like-count">128</span>
+            </button>
+        </div>
+        <div class="status">
+            ✅ Clique nos corações para testar<br>
+            🔄 Recarregue a página para ver se o estado persiste
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>👤 Teste de Follows</h2>
+        <div class="button-row">
+            <button data-user-follow="789">Seguir</button>
+            <button data-user-follow="101">Seguir</button>
+        </div>
+        <div class="status">
+            ✅ Clique nos botões para testar<br>
+            🔄 Recarregue a página para ver se o estado persiste
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📋 Instruções</h2>
+        <div class="status">
+            1️⃣ <strong>Clique</strong> nos botões de like e follow<br>
+            2️⃣ <strong>Recarregue</strong> a página (F5)<br>
+            3️⃣ <strong>Verifique</strong> se os estados foram mantidos<br>
+            4️⃣ <strong>Abra o console</strong> (F12) para ver logs<br><br>
+            
+            <strong>Como funciona:</strong><br>
+            📊 <strong>Visitante:</strong> Estados salvos no localStorage<br>
+            💾 <strong>Logado:</strong> Estados salvos no banco de dados<br>
+            🔄 <strong>Auto-sync:</strong> Estados carregados automaticamente
+        </div>
+    </div>
+
+    <script src="assets/js/state-manager.js"></script>
+    <script>
+        document.body.dataset.userLoggedIn = "true";
+        
+        // Log para debug
+        console.log('🧪 Sistema de teste carregado');
+        console.log('📊 Estado do usuário:', document.querySelector('meta[name="user-logged-in"]').content);
+    </script>
+</body>
+</html>

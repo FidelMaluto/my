@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Layout MyTube</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/tiktok.css">
+    <link rel="stylesheet" href="assets/css/comments.css">
+    <link rel="stylesheet" href="assets/css/feed.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background: #222; color: white; font-family: Arial, sans-serif; }
+        .debug-info { 
+            position: fixed; 
+            top: 10px; 
+            right: 10px; 
+            background: rgba(0,0,0,0.8); 
+            padding: 10px; 
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 9999;
+        }
+        .debug-info button { 
+            margin: 2px; 
+            padding: 5px 10px; 
+            cursor: pointer; 
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-info">
+        <div>Debug Layout MyTube</div>
+        <button onclick="testFeedLoad()">Carregar Feed</button>
+        <button onclick="showStructure()">Mostrar Estrutura</button>
+        <button onclick="clearConsole()">Limpar Console</button>
+        <div id="debugStatus">Aguardando...</div>
+    </div>
+
+    <!-- Header igual ao original -->
+    <header class="tiktok-header">
+        <div class="tiktok-logo">MyTube</div>
+        <div class="header-actions">
+            <button class="header-btn" title="Upload">
+                <i class="fas fa-plus"></i>
+            </button>
+            <button class="header-btn" title="Perfil">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Container TikTok -->
+    <div class="tiktok-container" id="videoContainer">
+        <!-- Loading inicial -->
+        <div class="video-item initial-loading" id="initialLoading">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                Carregando vídeos de teste...
+            </div>
+            <h3>Debug Mode</h3>
+            <p>Testando estrutura do layout</p>
+        </div>
+    </div>
+
+    <script src="assets/js/feed-ajax.js"></script>
+    <script>
+        // Simular dados para teste
+        window.isAdmin = true;
+        window.currentUserId = 1;
+        
+        // Dados de vídeo fake para teste
+        const fakeVideo = {
+            id: 1,
+            title: "Vídeo de Teste",
+            description: "Este é um vídeo de teste para verificar o layout",
+            video_path: "test.mp4", // Não existe, só para testar HTML
+            thumbnail_path: null,
+            views_count: 1234,
+            likes_count: 56,
+            comments_count: 12,
+            created_at: "2024-01-01 12:00:00",
+            time_ago: "1 hora atrás",
+            user_liked: false,
+            user_following: false,
+            user: {
+                id: 2,
+                username: "usuario_teste",
+                full_name: "Usuário de Teste",
+                profile_picture: "default.svg",
+                is_verified: true
+            }
+        };
+        
+        function testFeedLoad() {
+            console.log('Testando carregamento do feed...');
+            const status = document.getElementById('debugStatus');
+            status.innerHTML = 'Carregando...';
+            
+            try {
+                // Simular FeedManager
+                const feedManager = new FeedManager();
+                
+                // Testar createVideoElement
+                const videoElement = feedManager.createVideoElement(fakeVideo);
+                
+                // Remover loading inicial
+                const initialLoading = document.getElementById('initialLoading');
+                if (initialLoading) {
+                    initialLoading.remove();
+                }
+                
+                // Adicionar vídeo de teste
+                const container = document.getElementById('videoContainer');
+                container.appendChild(videoElement);
+                
+                status.innerHTML = '✅ Feed carregado!';
+                console.log('Vídeo de teste adicionado:', videoElement);
+                
+            } catch (error) {
+                console.error('Erro no teste:', error);
+                status.innerHTML = '❌ Erro: ' + error.message;
+            }
+        }
+        
+        function showStructure() {
+            const container = document.getElementById('videoContainer');
+            const videoItems = container.querySelectorAll('.video-item');
+            
+            console.log('=== ESTRUTURA DO DOM ===');
+            console.log('Container:', container);
+            console.log('Video Items:', videoItems);
+            
+            videoItems.forEach((item, index) => {
+                console.log(`Video ${index}:`, item);
+                console.log('  - Classes:', item.className);
+                console.log('  - Dataset:', item.dataset);
+                console.log('  - Player:', item.querySelector('.video-player'));
+                console.log('  - Overlay:', item.querySelector('.video-overlay'));
+                console.log('  - Actions:', item.querySelector('.action-buttons'));
+            });
+            
+            // Testar CSS
+            const computedStyle = window.getComputedStyle(container);
+            console.log('Container CSS:', {
+                display: computedStyle.display,
+                height: computedStyle.height,
+                overflow: computedStyle.overflow
+            });
+        }
+        
+        function clearConsole() {
+            console.clear();
+            console.log('🧪 Debug Layout MyTube - Console Limpo');
+        }
+        
+        // Auto executar ao carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🧪 Debug Layout MyTube - Página Carregada');
+            setTimeout(() => {
+                console.log('Executando teste automático...');
+                testFeedLoad();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

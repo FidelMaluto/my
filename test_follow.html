@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Botão Seguir</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #b6d4da;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .follow-btn {
+            background: #007bff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .follow-btn.following {
+            background: rgba(59, 130, 246, 0.3);
+            color: #3b82f6;
+        }
+
+        .follow-btn.loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            overflow: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1>🧪 Teste do Botão Seguir</h1>
+
+        <div class="test-result info">
+            <h3>Instruções:</h3>
+            <p>1. Faça login no sistema primeiro</p>
+            <p>2. Clique nos botões abaixo para testar</p>
+            <p>3. Verifique os resultados no console</p>
+        </div>
+
+        <div style="margin: 20px 0;">
+            <h3>Simular Botão Seguir:</h3>
+
+            <!-- Botão de teste simulando um usuário -->
+            <button class="follow-btn" data-user-id="1" onclick="testFollow(1, this)">
+                <i class="fas fa-plus"></i>
+                <span>Seguir Usuário 1</span>
+            </button>
+
+            <button class="follow-btn" data-user-id="2" onclick="testFollow(2, this)">
+                <i class="fas fa-plus"></i>
+                <span>Seguir Usuário 2</span>
+            </button>
+
+            <button onclick="checkFollowStatus()">📊 Verificar Status de Todos os Follows</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function addResult(title, content, type = 'success') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.innerHTML = `
+                <h4>${title}</h4>
+                <pre>${JSON.stringify(content, null, 2)}</pre>
+            `;
+            results.appendChild(div);
+        }
+
+        async function testFollow(userId, button) {
+            try {
+                addResult('🔄 Testando follow...', `Enviando requisição para usuário ${userId}...`, 'info');
+
+                // Adicionar estado de loading
+                button.classList.add('loading');
+                const wasFollowing = button.classList.contains('following');
+
+                const response = await fetch('api/toggle_follow.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        user_id: userId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Atualizar UI do botão
+                    const icon = button.querySelector('i');
+                    const span = button.querySelector('span');
+
+                    if (data.action === 'followed') {
+                        button.classList.add('following');
+                        if (icon) icon.className = 'fas fa-check';
+                        if (span) span.textContent = `Seguindo Usuário ${userId}`;
+                    } else {
+                        button.classList.remove('following');
+                        if (icon) icon.className = 'fas fa-plus';
+                        if (span) span.textContent = `Seguir Usuário ${userId}`;
+                    }
+
+                    addResult('✅ Follow API - Sucesso', data, 'success');
+                } else {
+                    addResult('❌ Follow API - Erro', data, 'error');
+                }
+
+            } catch (error) {
+                addResult('💥 Erro de Conexão', error.message, 'error');
+            } finally {
+                button.classList.remove('loading');
+            }
+        }
+
+        async function checkFollowStatus() {
+            try {
+                addResult('🔄 Verificando status...', 'Consultando API de status...', 'info');
+
+                // Aqui você pode implementar uma API para verificar status
+                // Por enquanto, apenas mostramos o estado atual dos botões
+                const buttons = document.querySelectorAll('.follow-btn');
+                const status = {};
+
+                buttons.forEach(btn => {
+                    const userId = btn.dataset.userId;
+                    const isFollowing = btn.classList.contains('following');
+                    status[`usuario_${userId}`] = isFollowing ? 'seguindo' : 'não seguindo';
+                });
+
+                addResult('📊 Status Atual dos Botões', status, 'info');
+
+            } catch (error) {
+                addResult('❌ Erro ao verificar status', error.message, 'error');
+            }
+        }
+    </script>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</body>
+
+</html>
